@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_85g3d"]
+[ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="2_choun"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_ya4ey"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="4_eb6dy"]
+[ext_resource type="PackedScene" path="res://scenes/boss.tscn" id="5_trceg"]
+[ext_resource type="Script" path="res://scripts/boss.gd" id="6_a8y0u"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="7_jkv2x"]
+[ext_resource type="Script" path="res://scripts/fx.gd" id="8_jbj1t"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="9_muem4"]
+
+[node name="Main" type="Node3D" unique_id=437599627]
+script = ExtResource("1_85g3d")
+
+[node name="Arena" type="Node3D" parent="." unique_id=1167069255 instance=ExtResource("2_choun")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=195118171 instance=ExtResource("3_ya4ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.3
+script = ExtResource("4_eb6dy")
+
+[node name="Boss" type="CharacterBody3D" parent="." unique_id=1617533869 instance=ExtResource("5_trceg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -5)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("6_a8y0u")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=2106880276]
+script = ExtResource("7_jkv2x")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=780586010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 14)
+fov = 62.0
+far = 300.0
+
+[node name="FX" type="Node3D" parent="." unique_id=692006083]
+script = ExtResource("8_jbj1t")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=730011826 instance=ExtResource("9_muem4")]
